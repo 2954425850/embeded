@@ -1,0 +1,14 @@
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c
+embedded\stream_buffer.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+embedded\stream_buffer.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+embedded\stream_buffer.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+embedded\stream_buffer.o: ../Core/Inc/FreeRTOSConfig.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+embedded\stream_buffer.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/stream_buffer.h

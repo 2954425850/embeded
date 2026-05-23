@@ -1,0 +1,40 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]: R
+    - generic [ref=e7]:
+      - button "实验" [active] [ref=e8] [cursor=pointer]:
+        - img [ref=e9]
+        - generic [ref=e11]: 实验
+      - button "历史" [ref=e12] [cursor=pointer]:
+        - img [ref=e13]
+        - generic [ref=e17]: 历史
+  - main [ref=e18]:
+    - generic [ref=e253]:
+      - generic [ref=e254]:
+        - generic [ref=e255]:
+          - generic [ref=e256]: 模式
+          - generic [ref=e257]: 快速稳定
+        - generic [ref=e259]:
+          - generic [ref=e260]: 抗干扰
+          - generic [ref=e261]: 关
+        - generic [ref=e263]:
+          - generic [ref=e264]: 目标温度
+          - generic [ref=e265]: 85.0℃
+        - generic [ref=e267]:
+          - generic [ref=e268]: 水位下限
+          - generic [ref=e269]: 30%
+        - generic [ref=e271]:
+          - generic [ref=e272]: 气体浓度
+          - generic [ref=e273]: "29.75"
+        - generic [ref=e275]:
+          - generic [ref=e276]: 运行
+          - generic [ref=e277]: 00:01:33
+        - generic [ref=e281]: 已连接
+      - tablist "图表视图切换" [ref=e282]:
+        - tab "30s+模型" [selected] [ref=e283] [cursor=pointer]:
+          - img [ref=e285]
+          - generic [ref=e288]: 30s+模型
+        - tab "全实验曲线" [ref=e289] [cursor=pointer]:
+          - img [ref=e291]
+          - generic [ref=e293]: 全实验曲线
+      - generic [ref=e299]: 24.9 ℃

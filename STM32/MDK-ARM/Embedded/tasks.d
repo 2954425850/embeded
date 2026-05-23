@@ -1,0 +1,16 @@
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/tasks.c
+embedded\tasks.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+embedded\tasks.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+embedded\tasks.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+embedded\tasks.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+embedded\tasks.o: ../Core/Inc/FreeRTOSConfig.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/timers.h
+embedded\tasks.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/stack_macros.h

@@ -1,0 +1,42 @@
+# Claude / IDE local settings
+.claude/settings.local.json
+.claude/settings.local.json
+
+# Playwright MCP artifacts
+.playwright-mcp/
+
+# Node
+node_modules/
+dist/
+.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+build/
+*.o
+*.elf
+*.hex
+*.bin
+
+# Logs
+*.log
+
+# Dependencies
+package-lock.json
+yarn.lock

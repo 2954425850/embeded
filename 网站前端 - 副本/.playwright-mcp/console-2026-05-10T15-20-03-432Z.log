@@ -1,0 +1,4 @@
+[     965ms] [WARNING] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://8.130.74.129:3000/assets/api-CijX7cHX.js:2
+[   21560ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[   45643ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[   71199ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50

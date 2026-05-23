@@ -1,0 +1,13 @@
+- generic [ref=e3]:
+  - generic [ref=e4]: "[plugin:vite:css] [sass] Undefined variable. ╷ 49 │ background-color: $color-bg; │ ^^^^^^^^^ ╵ src\\styles\\atmosphere.scss 49:21 @use src\\styles\\global.scss 1:32 root stylesheet"
+  - generic [ref=e5]: C:/Users/29544/Desktop/网站前端/reactor-frontend/src/styles/global.scss:49:21
+  - generic [ref=e7]: at Object.wrapException (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:2337:47) at C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:91528:23 at _wrapJsFunctionForAsync_closure.$protected (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:5005:15) at _wrapJsFunctionForAsync_closure.call$2 (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:38714:12) at Object._asyncStartSync (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:4969:20) at _EvaluateVisitor2.visitVariableExpression$body$_EvaluateVisitor0 (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:91534:16) at _EvaluateVisitor2.visitVariableExpression$1 (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:91508:19) at VariableExpression0.accept$1$1 (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:129816:22) at VariableExpression0.accept$1 (C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:129819:19) at C:\Users\29544\Desktop\网站前端\reactor-frontend\node_modules\sass\sass.dart.js:89543:41
+  - generic [ref=e8]:
+    - text: Click outside, press Esc key, or fix the code to dismiss.
+    - text: You can also disable this overlay by setting
+    - code [ref=e9]: server.hmr.overlay
+    - text: to
+    - code [ref=e10]: "false"
+    - text: in
+    - code [ref=e11]: vite.config.js
+    - text: .

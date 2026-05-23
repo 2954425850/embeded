@@ -1,0 +1,14 @@
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/croutine.c
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+embedded\croutine.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+embedded\croutine.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+embedded\croutine.o: ../Core/Inc/FreeRTOSConfig.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/croutine.h
+embedded\croutine.o: C:/Users/29544/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/Third_Party/FreeRTOS/Source/include/list.h

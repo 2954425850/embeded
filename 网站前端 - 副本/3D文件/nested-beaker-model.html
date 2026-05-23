@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嵌套烧杯搅拌装置 - 3D模型</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { overflow: hidden; background: #1a1a2e; font-family: system-ui, sans-serif; }
+  canvas { display: block; }
+
+  #info {
+    position: absolute; top: 16px; left: 16px;
+    color: #ccc; pointer-events: none;
+    background: rgba(0,0,0,0.55); padding: 10px 16px;
+    border-radius: 8px; font-size: 13px; line-height: 1.5;
+  }
+  #info h2 { font-size: 16px; margin-bottom: 2px; color: #fff; }
+
+  /* ── Control Panel ── */
+  #panel {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(20,20,30,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 16px 18px;
+    color: #ccc; font-size: 13px;
+    width: 240px; z-index: 10;
+  }
+  #panel h3 { font-size: 14px; color: #fff; margin-bottom: 12px; }
+
+  .motor-section {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .motor-section:last-of-type { border-bottom: none; }
+
+  .motor-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .motor-label { font-weight: 600; color: #ddd; }
+  .motor-tag {
+    font-size: 10px; padding: 2px 6px; border-radius: 4px;
+    background: rgba(255,255,255,0.08); color: #999;
+  }
+  .motor-tag.gap { color: #8cb4d8; }
+  .motor-tag.inner { color: #a0d0a0; }
+
+  /* Toggle switch */
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .toggle { position: relative; display: inline-block; width: 38px; height: 20px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background: #444; border-radius: 20px; transition: 0.25s;
+  }
+  .toggle-slider::before {
+    content: ""; position: absolute; height: 14px; width: 14px;
+    left: 3px; bottom: 3px; background: #ccc; border-radius: 50%; transition: 0.25s;
+  }
+  .toggle input:checked + .toggle-slider { background: #4a8; }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+  .speed-row { display: flex; align-items: center; gap: 8px; }
+  .speed-row label { font-size: 11px; color: #999; min-width: 28px; }
+  .speed-row input[type=range] {
+    flex: 1; -webkit-appearance: none; height: 4px;
+    background: #444; border-radius: 2px; outline: none;
+  }
+  .speed-row input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px;
+    border-radius: 50%; background: #8cb4d8; cursor: pointer;
+  }
+  .speed-val { font-size: 12px; font-weight: 600; color: #ddd; min-width: 30px; text-align: right; }
+
+  /* Water level */
+  .water-section { margin-top: 4px; }
+  .water-header { font-weight: 600; color: #ddd; margin-bottom: 6px; font-size: 13px; }
+  .water-row { display: flex; align-items: center; gap: 8px; }
+  .water-row input[type=range] {
+    flex: 1; -webkit-appearance: none; height: 4px;
+    background: #355; border-radius: 2px; outline: none;
+  }
+  .water-row input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px;
+    border-radius: 50%; background: #5ab; cursor: pointer;
+  }
+
+  #loading {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    color: #fff; font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div id="loading">加载中...</div>
+
+<div id="info">
+  <h2>嵌套烧杯搅拌装置</h2>
+  大胖烧杯（外层） + 小高烧杯（内层）
+</div>
+
+<div id="panel">
+  <h3>控制面板</h3>
+
+  <div class="motor-section">
+    <div class="motor-header">
+      <span class="motor-label">电机 1</span>
+      <span class="motor-tag gap">间隙搅拌</span>
+    </div>
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="motor1Toggle" checked><span class="toggle-slider"></span></label>
+      <span style="font-size:11px;color:#999">开关</span>
+    </div>
+    <div class="speed-row">
+      <label>转速</label>
+      <input type="range" id="motor1Speed" min="0" max="100" value="50" step="25" list="ticks">
+      <span class="speed-val" id="motor1Val">50</span>
+    </div>
+  </div>
+
+  <div class="motor-section">
+    <div class="motor-header">
+      <span class="motor-label">电机 2</span>
+      <span class="motor-tag inner">内杯搅拌</span>
+    </div>
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="motor2Toggle" checked><span class="toggle-slider"></span></label>
+      <span style="font-size:11px;color:#999">开关</span>
+    </div>
+    <div class="speed-row">
+      <label>转速</label>
+      <input type="range" id="motor2Speed" min="0" max="100" value="50" step="25" list="ticks">
+      <span class="speed-val" id="motor2Val">50</span>
+    </div>
+  </div>
+
+  <div class="water-section">
+    <div class="water-header">水位</div>
+    <div class="water-row">
+      <input type="range" id="waterLevel" min="0" max="100" value="50" step="1">
+      <span class="speed-val" id="waterVal">50%</span>
+    </div>
+  </div>
+</div>
+
+<datalist id="ticks">
+  <option value="0"><option value="25"><option value="50"><option value="75"><option value="100">
+</datalist>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+document.getElementById('loading').remove();
+
+// ── Scene ──────────────────────────────────────────
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1e1e2e);
+scene.fog = new THREE.Fog(0x1e1e2e, 22, 65);
+
+// ── Renderer ───────────────────────────────────────
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+// ── Camera ─────────────────────────────────────────
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.5, 80);
+camera.position.set(10, 6.0, 13);
+camera.lookAt(0, 3.5, 0);
+
+// ── OrbitControls ──────────────────────────────────
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 3.5, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 5;
+controls.maxDistance = 30;
+controls.maxPolarAngle = Math.PI * 0.78;
+controls.update();
+
+// ── Lighting ───────────────────────────────────────
+const ambient = new THREE.AmbientLight(0x8899bb, 1.3);
+scene.add(ambient);
+
+const hemisphere = new THREE.HemisphereLight(0xddeeff, 0x3a3040, 0.7);
+scene.add(hemisphere);
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
+keyLight.position.set(12, 16, 8);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.width = 2048;
+keyLight.shadow.mapSize.height = 2048;
+keyLight.shadow.camera.near = 0.5;
+keyLight.shadow.camera.far = 60;
+keyLight.shadow.camera.left = -15;
+keyLight.shadow.camera.right = 15;
+keyLight.shadow.camera.top = 15;
+keyLight.shadow.camera.bottom = -2;
+keyLight.shadow.bias = -0.0001;
+keyLight.shadow.normalBias = 0.02;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x8899cc, 1.0);
+fillLight.position.set(-5, 4, -4);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 1.8);
+rimLight.position.set(0, 4, -8);
+scene.add(rimLight);
+
+// ── Ground ─────────────────────────────────────────
+const groundGeo = new THREE.PlaneGeometry(30, 30);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x3a3a4a, roughness: 0.55, metalness: 0.1 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.05;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const grid = new THREE.GridHelper(18, 28, 0x555566, 0x333344);
+grid.position.y = 0.0;
+scene.add(grid);
+
+// ── Materials ──────────────────────────────────────
+const glassMaterial = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color(0xd8dde3), metalness: 0.0, roughness: 0.10,
+  transparent: true, opacity: 0.32, envMapIntensity: 0.5,
+  clearcoat: 0.03, clearcoatRoughness: 0.25,
+  side: THREE.DoubleSide, depthWrite: false,
+});
+
+const glassRimMaterial = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color(0xe2e6eb), metalness: 0.0, roughness: 0.06,
+  transparent: true, opacity: 0.38, envMapIntensity: 0.35,
+  side: THREE.DoubleSide, depthWrite: false,
+});
+
+const waterMaterial = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color(0x5599cc), metalness: 0.0, roughness: 0.15,
+  transparent: true, opacity: 0.45, envMapIntensity: 0.3,
+  side: THREE.DoubleSide, depthWrite: false,
+});
+
+const metalMaterial = new THREE.MeshStandardMaterial({ color: 0xd0d0d8, roughness: 0.25, metalness: 0.9 });
+const paddleMaterial = new THREE.MeshStandardMaterial({ color: 0xc8c8d0, roughness: 0.3, metalness: 0.85 });
+const motorBodyMaterial = new THREE.MeshStandardMaterial({ color: 0x4a4a55, roughness: 0.4, metalness: 0.6 });
+const motorAccentMaterial = new THREE.MeshStandardMaterial({ color: 0x3a3a44, roughness: 0.35, metalness: 0.7 });
+const ironMaterial = new THREE.MeshStandardMaterial({ color: 0x2a2a30, roughness: 0.45, metalness: 0.88 });
+const ironClampMaterial = new THREE.MeshStandardMaterial({ color: 0x333338, roughness: 0.4, metalness: 0.85 });
+
+// ── Helper: create beaker from profile ─────────────
+function createBeaker(profilePoints, colorHex, segments = 128) {
+  const group = new THREE.Group();
+  const profile = profilePoints.map(p => new THREE.Vector2(p[0], p[1]));
+  const wallGeo = new THREE.LatheGeometry(profile, segments);
+  const wallMat = glassMaterial.clone();
+  wallMat.color.set(colorHex);
+  const wall = new THREE.Mesh(wallGeo, wallMat);
+  wall.castShadow = true; wall.receiveShadow = true;
+  group.add(wall);
+
+  const edgeGeo = new THREE.EdgesGeometry(wallGeo, 15);
+  const edgeLine = new THREE.LineSegments(edgeGeo,
+    new THREE.LineBasicMaterial({ color: 0xccccdd, transparent: true, opacity: 0.18, depthTest: true }));
+  group.add(edgeLine);
+
+  const topY = profilePoints.reduce((max, p) => Math.max(max, p[1]), 0);
+  const outerRimR = profilePoints.filter(p => Math.abs(p[1] - topY) < 0.1).reduce((max, p) => Math.max(max, p[0]), 0);
+  const innerRimR = profilePoints.filter(p => Math.abs(p[1] - topY) < 0.1).reduce((min, p) => Math.min(min, p[0]), Infinity);
+  if (outerRimR > 0 && innerRimR > 0 && outerRimR - innerRimR > 0.01) {
+    const rimGeo = new THREE.TorusGeometry((outerRimR + innerRimR) / 2, (outerRimR - innerRimR) / 2, 12, segments);
+    const rim = new THREE.Mesh(rimGeo, glassRimMaterial.clone());
+    rim.rotation.x = Math.PI / 2; rim.position.y = topY;
+    rim.castShadow = true;
+    group.add(rim);
+  }
+  return group;
+}
+
+// ── Dimensions ─────────────────────────────────────
+const INNER_BEAKER_BASE_Y = 1.20;
+const MOTOR_TOP_Y = 8.60;
+const ROD1_BOTTOM_Y = 0.30;  // gap stirrer reaches deep into outer water
+const ROD2_BOTTOM_Y = 1.30;  // inner stirrer stays inside inner beaker
+
+// ── Beaker radius constants (used by water/particles) ──
+const LG_INNER_R = 2.65;  // large beaker inner radius
+const LG_OUTER_R = 2.72;  // large beaker outer radius (approx)
+const SM_INNER_R = 1.55;  // small beaker inner radius
+const SM_OUTER_R = 1.62;  // small beaker outer radius
+const GAP_MID_R = (SM_OUTER_R + LG_INNER_R) / 2; // rod1 position: ~2.14
+
+// ── Create Large Fat Beaker ────────────────────────
+const largeBeakerProfile = [
+  [2.72, 0.00], [2.73, 0.10], [2.78, 0.55], [2.76, 2.00],
+  [2.73, 4.50], [2.72, 6.20], [2.72, 6.60], [2.79, 6.68],
+  [2.79, 6.80], [2.65, 6.80], [2.65, 6.60], [2.65, 0.10], [2.63, 0.00],
+];
+const largeBeaker = createBeaker(largeBeakerProfile, 0xd8dde3);
+largeBeaker.position.y = 0;
+scene.add(largeBeaker);
+
+const largeBottomGeo = new THREE.CylinderGeometry(2.63, 2.72, 0.05, 64);
+const largeBottom = new THREE.Mesh(largeBottomGeo, glassMaterial.clone());
+largeBottom.position.y = 0.025; largeBottom.receiveShadow = true;
+scene.add(largeBottom);
+
+// ── Create Small Tall Beaker ───────────────────────
+const smallBeakerProfile = [
+  [1.62, 0.00], [1.63, 0.10], [1.66, 0.45], [1.64, 2.50],
+  [1.63, 4.00], [1.62, 5.40], [1.62, 5.68], [1.71, 5.74],
+  [1.71, 5.88], [1.62, 5.88], [1.55, 5.70], [1.55, 0.10], [1.53, 0.00],
+];
+const smallBeaker = createBeaker(smallBeakerProfile, 0xe2e6eb);
+smallBeaker.position.y = INNER_BEAKER_BASE_Y;
+scene.add(smallBeaker);
+
+const smallBottomGeo = new THREE.CylinderGeometry(1.53, 1.62, 0.05, 64);
+const smallBottom = new THREE.Mesh(smallBottomGeo, glassMaterial.clone());
+smallBottom.position.y = INNER_BEAKER_BASE_Y + 0.025;
+smallBottom.receiveShadow = true;
+scene.add(smallBottom);
+
+// ── Helper: create stirring assembly ───────────────
+function createStirringAssembly(rodLength, paddleY) {
+  const group = new THREE.Group();
+  const rodGeo = new THREE.CylinderGeometry(0.10, 0.10, rodLength, 32);
+  const rod = new THREE.Mesh(rodGeo, metalMaterial);
+  rod.position.y = rodLength / 2;
+  rod.castShadow = true; rod.receiveShadow = true;
+  group.add(rod);
+
+  const bladeGeo = new THREE.BoxGeometry(0.80, 0.05, 0.20, 4, 1, 4);
+  for (let i = 0; i < 2; i++) {
+    const blade = new THREE.Mesh(bladeGeo, paddleMaterial);
+    blade.position.y = paddleY;
+    blade.rotation.y = i * Math.PI / 2;
+    blade.castShadow = true; blade.receiveShadow = true;
+    group.add(blade);
+  }
+  return group;
+}
+
+// ── Helper: create motor ───────────────────────────
+function createMotor() {
+  const group = new THREE.Group();
+  const bodyGeo = new THREE.BoxGeometry(0.52, 0.65, 0.52, 2, 2, 2);
+  const body = new THREE.Mesh(bodyGeo, motorBodyMaterial);
+  body.position.y = 0.325;
+  body.castShadow = true; body.receiveShadow = true;
+  group.add(body);
+
+  const capGeo = new THREE.CylinderGeometry(0.28, 0.33, 0.10, 32);
+  const cap = new THREE.Mesh(capGeo, motorAccentMaterial);
+  cap.position.y = 0.70; cap.castShadow = true;
+  group.add(cap);
+
+  const shaftGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.16, 16);
+  const shaft = new THREE.Mesh(shaftGeo, metalMaterial);
+  shaft.position.y = 0.82; shaft.castShadow = true;
+  group.add(shaft);
+
+  const plateGeo = new THREE.CylinderGeometry(0.26, 0.30, 0.06, 32);
+  const plate = new THREE.Mesh(plateGeo, motorAccentMaterial);
+  plate.position.y = -0.03;
+  group.add(plate);
+
+  return group;
+}
+
+// ── Rod & motor setup ──────────────────────────────
+const motorHeight = 0.82;
+const rod1Length = MOTOR_TOP_Y - motorHeight - ROD1_BOTTOM_Y;
+const rod2Length = MOTOR_TOP_Y - motorHeight - ROD2_BOTTOM_Y;
+
+// Stirrer 1 (gap) — longer rod reaching into outer water
+const stirrer1 = createStirringAssembly(rod1Length, 0.08);
+stirrer1.position.set(GAP_MID_R, ROD1_BOTTOM_Y, 0);
+scene.add(stirrer1);
+
+const motor1group = createMotor();
+motor1group.position.set(GAP_MID_R, ROD1_BOTTOM_Y + rod1Length, 0);
+scene.add(motor1group);
+
+// Stirrer 2 (inner) at x=0.75
+const INNER_ROD_X = 0.75;
+const stirrer2 = createStirringAssembly(rod2Length, 0.08);
+stirrer2.position.set(INNER_ROD_X, ROD2_BOTTOM_Y, 0);
+scene.add(stirrer2);
+
+const motor2group = createMotor();
+motor2group.position.set(INNER_ROD_X, ROD2_BOTTOM_Y + rod2Length, 0);
+scene.add(motor2group);
+
+// ── Iron Stand ─────────────────────────────────────
+const standGroup = new THREE.Group();
+const standRodX = 1.55;
+const standRodZ = -4.0;
+const standRodRadius = 0.18;
+const standRodHeight = 10.8;
+
+const baseGeo = new THREE.BoxGeometry(2.2, 0.28, 2.0);
+const base = new THREE.Mesh(baseGeo, ironMaterial);
+base.position.set(standRodX, 0.14, standRodZ);
+base.castShadow = true; base.receiveShadow = true;
+standGroup.add(base);
+
+const basePlateGeo = new THREE.BoxGeometry(2.4, 0.05, 2.2);
+const basePlate = new THREE.Mesh(basePlateGeo, ironClampMaterial);
+basePlate.position.set(standRodX, 0.025, standRodZ);
+basePlate.receiveShadow = true;
+standGroup.add(basePlate);
+
+const standRodGeo = new THREE.CylinderGeometry(standRodRadius, standRodRadius, standRodHeight, 48);
+const standRod = new THREE.Mesh(standRodGeo, ironMaterial);
+standRod.position.set(standRodX, standRodHeight / 2, standRodZ);
+standRod.castShadow = true; standRod.receiveShadow = true;
+standGroup.add(standRod);
+
+function createClamp(motorPos, clampY) {
+  const group = new THREE.Group();
+  const rodPos = new THREE.Vector3(standRodX, clampY, standRodZ);
+  const dir = new THREE.Vector3().subVectors(motorPos, rodPos);
+  const armLength = dir.length();
+  const midPoint = new THREE.Vector3().addVectors(rodPos, motorPos).multiplyScalar(0.5);
+  const angleXZ = Math.atan2(dir.x, dir.z);
+
+  const collarGeo = new THREE.TorusGeometry(standRodRadius + 0.02, 0.06, 12, 32);
+  const collar = new THREE.Mesh(collarGeo, ironClampMaterial);
+  collar.position.copy(rodPos); collar.rotation.x = Math.PI / 2;
+  collar.castShadow = true;
+  group.add(collar);
+
+  const armGeo = new THREE.CylinderGeometry(0.06, 0.06, armLength, 16);
+  const arm = new THREE.Mesh(armGeo, ironMaterial);
+  arm.position.copy(midPoint);
+  arm.rotation.x = Math.PI / 2;
+  arm.rotation.y = angleXZ;
+  arm.castShadow = true; arm.receiveShadow = true;
+  group.add(arm);
+
+  const bracketGeo = new THREE.CylinderGeometry(0.09, 0.10, 0.15, 16);
+  const bracket = new THREE.Mesh(bracketGeo, ironClampMaterial);
+  bracket.position.copy(motorPos);
+  bracket.castShadow = true;
+  group.add(bracket);
+
+  return group;
+}
+
+const motor1BodyCY = ROD1_BOTTOM_Y + rod1Length + 0.325;
+const motor2BodyCY = ROD2_BOTTOM_Y + rod2Length + 0.325;
+const clamp1 = createClamp(new THREE.Vector3(GAP_MID_R, motor1BodyCY, 0), motor1BodyCY);
+standGroup.add(clamp1);
+const clamp2 = createClamp(new THREE.Vector3(INNER_ROD_X, motor2BodyCY, 0), motor2BodyCY);
+standGroup.add(clamp2);
+
+scene.add(standGroup);
+
+// ── Platform ───────────────────────────────────────
+const platformGeo = new THREE.CylinderGeometry(3.1, 3.3, 0.12, 64);
+const platformMat = new THREE.MeshStandardMaterial({ color: 0xeaeaea, roughness: 0.5, metalness: 0.15 });
+const platform = new THREE.Mesh(platformGeo, platformMat);
+platform.position.y = -0.04;
+platform.castShadow = true; platform.receiveShadow = true;
+scene.add(platform);
+
+// ═══════════════════════════════════════════════════
+// ── WATER SYSTEM ──────────────────────────────────
+// ═══════════════════════════════════════════════════
+
+const WATER_MIN = INNER_BEAKER_BASE_Y; // 0% = inner beaker bottom
+const WATER_MAX = 5.8;
+let currentWaterLevel = 3.5;
+let gapWaterGroup = null;   // group: water body + top ring
+let innerWaterGroup = null; // group: water body + top disc
+
+function createGapWater(waterY) {
+  // waterY is always >= INNER_BEAKER_BASE_Y (slider 0% = inner beaker bottom)
+  const h2 = Math.max(waterY, INNER_BEAKER_BASE_Y + 0.01);
+  const h1 = INNER_BEAKER_BASE_Y;
+  const group = new THREE.Group();
+
+  // Single LatheGeometry — seamless from bottom to water surface
+  const profile = [
+    new THREE.Vector2(LG_INNER_R, 0),     // bottom at outer wall
+    new THREE.Vector2(LG_INNER_R, h2),    // up outer wall to water surface
+    new THREE.Vector2(SM_OUTER_R, h2),    // across top (annular ring)
+    new THREE.Vector2(SM_OUTER_R, h1),    // down inner wall to beaker bottom level
+    new THREE.Vector2(0.01, h1),          // across to center
+  ];
+  const geo = new THREE.LatheGeometry(profile, 128);
+  const mesh = new THREE.Mesh(geo, waterMaterial.clone());
+  mesh.renderOrder = 1;
+  mesh.material.depthWrite = false;
+  group.add(mesh);
+
+  return group;
+}
+
+function createInnerWater(waterY) {
+  const h = waterY - INNER_BEAKER_BASE_Y;
+  if (h < 0.01) return null;
+  const group = new THREE.Group();
+
+  const bodyGeo = new THREE.CylinderGeometry(SM_INNER_R, SM_INNER_R, h, 64, 1, true);
+  const body = new THREE.Mesh(bodyGeo, waterMaterial.clone());
+  body.position.y = INNER_BEAKER_BASE_Y + h / 2;
+  body.renderOrder = 1;
+  body.material.depthWrite = false;
+  group.add(body);
+
+  // Top disc
+  const topGeo = new THREE.CircleGeometry(SM_INNER_R, 64);
+  const top = new THREE.Mesh(topGeo, waterMaterial.clone());
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = waterY;
+  top.renderOrder = 1;
+  top.material.depthWrite = false;
+  group.add(top);
+
+  return group;
+}
+
+function disposeGroup(group) {
+  if (!group) return;
+  group.traverse(child => {
+    if (child.geometry) child.geometry.dispose();
+  });
+  scene.remove(group);
+}
+
+function updateWater() {
+  disposeGroup(gapWaterGroup);
+  disposeGroup(innerWaterGroup);
+  gapWaterGroup = null;
+  innerWaterGroup = null;
+
+  gapWaterGroup = createGapWater(currentWaterLevel);
+  if (gapWaterGroup) scene.add(gapWaterGroup);
+
+  innerWaterGroup = createInnerWater(currentWaterLevel);
+  if (innerWaterGroup) scene.add(innerWaterGroup);
+
+  createParticles();
+
+  // DEBUG
+  window.__getWaterDebug = () => ({
+    waterLevel: currentWaterLevel,
+    gapGroup: !!gapWaterGroup,
+    gapChildren: gapWaterGroup ? gapWaterGroup.children.length : 0,
+    innerGroup: !!innerWaterGroup,
+    innerChildren: innerWaterGroup ? innerWaterGroup.children.length : 0,
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// ── PARTICLE SYSTEM ───────────────────────────────
+// ═══════════════════════════════════════════════════
+
+const PARTICLE_COUNT_GAP = 200;
+const PARTICLE_COUNT_INNER = 100;
+
+const gapParticleMat = new THREE.PointsMaterial({
+  color: 0xff4444,
+  size: 0.18,
+  transparent: true,
+  opacity: 0.80,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+});
+
+const innerParticleMat = new THREE.PointsMaterial({
+  color: 0xffdd44,
+  size: 0.18,
+  transparent: true,
+  opacity: 0.80,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+});
+
+let gapParticles = null;
+let innerParticles = null;
+
+function randomInRing(rMin, rMax, yMin, yMax, count) {
+  const arr = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const r = Math.sqrt(Math.random() * (rMax * rMax - rMin * rMin) + rMin * rMin);
+    arr[i * 3] = Math.cos(angle) * r;
+    arr[i * 3 + 1] = yMin + Math.random() * (yMax - yMin);
+    arr[i * 3 + 2] = Math.sin(angle) * r;
+  }
+  return arr;
+}
+
+function randomInCircle(rMax, yMin, yMax, count) {
+  const arr = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const r = Math.sqrt(Math.random()) * rMax;
+    arr[i * 3] = Math.cos(angle) * r;
+    arr[i * 3 + 1] = yMin + Math.random() * (yMax - yMin);
+    arr[i * 3 + 2] = Math.sin(angle) * r;
+  }
+  return arr;
+}
+
+function concatPositions(arrays) {
+  // Concatenate multiple Float32Array position buffers
+  let total = 0;
+  for (const a of arrays) total += a.length;
+  const result = new Float32Array(total);
+  let offset = 0;
+  for (const a of arrays) {
+    result.set(a, offset);
+    offset += a.length;
+  }
+  return result;
+}
+
+function createParticles() {
+  if (gapParticles) { gapParticles.geometry.dispose(); scene.remove(gapParticles); gapParticles = null; }
+  if (innerParticles) { innerParticles.geometry.dispose(); scene.remove(innerParticles); innerParticles = null; }
+
+  // Gap particles: full cylinder below inner beaker (always) + annular ring above
+  if (currentWaterLevel >= INNER_BEAKER_BASE_Y) {
+    const h2 = Math.min(currentWaterLevel, WATER_MAX);
+    const h1 = INNER_BEAKER_BASE_Y;
+    const rMax = LG_INNER_R - 0.10;
+    const rMin = SM_OUTER_R + 0.10;
+    const arrays = [];
+
+    // Below inner beaker: full cylinder (always present)
+    arrays.push(randomInCircle(rMax, 0.15, h1 - 0.05, Math.floor(PARTICLE_COUNT_GAP * 0.35)));
+    // Above inner beaker: annular ring
+    if (h2 > h1 + 0.1) {
+      arrays.push(randomInRing(rMin, rMax, h1 + 0.05, h2 - 0.05, Math.floor(PARTICLE_COUNT_GAP * 0.65)));
+    }
+
+    const positions = concatPositions(arrays);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    gapParticles = new THREE.Points(geo, gapParticleMat.clone());
+    gapParticles.renderOrder = 2;
+    gapParticles.userData = {
+      stirrerX: GAP_MID_R, stirrerZ: 0,
+      rMin: 0.05, rMax, yMin: 0.15, yMax: h2 - 0.08,
+      color: 'gap'
+    };
+    scene.add(gapParticles);
+  }
+
+  // Inner particles — inside small beaker, only when water above inner beaker bottom
+  if (currentWaterLevel > INNER_BEAKER_BASE_Y + 0.1) {
+    const rMax = SM_INNER_R - 0.10;
+    const yMin = INNER_BEAKER_BASE_Y + 0.08;
+    const yMax = currentWaterLevel - 0.08;
+    const positions = randomInCircle(rMax, yMin, yMax, PARTICLE_COUNT_INNER);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    innerParticles = new THREE.Points(geo, innerParticleMat.clone());
+    innerParticles.renderOrder = 2;
+    innerParticles.userData = {
+      stirrerX: INNER_ROD_X, stirrerZ: 0,
+      rMin: 0.05, rMax, yMin, yMax,
+      color: 'inner'
+    };
+    scene.add(innerParticles);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// ── STATE ─────────────────────────────────────────
+// ═══════════════════════════════════════════════════
+let motor1On = true;
+let motor2On = true;
+let motor1SpeedNorm = 0.5;  // 0..1
+let motor2SpeedNorm = 0.5;  // 0..1
+
+// Dramatic speed curve: normalized 0.25→2, 0.5→5, 0.75→10, 1.0→18 rad/s
+function speedToRad(norm) {
+  if (norm <= 0) return 0;
+  return 2.0 + Math.pow(norm, 2.2) * 16.0; // squared curve for dramatic spread
+}
+
+// ── UI bindings ───────────────────────────────────
+const m1Toggle = document.getElementById('motor1Toggle');
+const m2Toggle = document.getElementById('motor2Toggle');
+const m1Speed = document.getElementById('motor1Speed');
+const m2Speed = document.getElementById('motor2Speed');
+const m1Val = document.getElementById('motor1Val');
+const m2Val = document.getElementById('motor2Val');
+const waterSlider = document.getElementById('waterLevel');
+const waterVal = document.getElementById('waterVal');
+
+m1Toggle.addEventListener('change', () => { motor1On = m1Toggle.checked; });
+m2Toggle.addEventListener('change', () => { motor2On = m2Toggle.checked; });
+
+m1Speed.addEventListener('input', () => {
+  motor1SpeedNorm = parseInt(m1Speed.value) / 100;
+  m1Val.textContent = m1Speed.value;
+});
+m2Speed.addEventListener('input', () => {
+  motor2SpeedNorm = parseInt(m2Speed.value) / 100;
+  m2Val.textContent = m2Speed.value;
+});
+
+waterSlider.addEventListener('input', () => {
+  const pct = parseInt(waterSlider.value) / 100;
+  currentWaterLevel = WATER_MIN + pct * (WATER_MAX - WATER_MIN);
+  waterVal.textContent = Math.round(pct * 100) + '%';
+  updateWater();
+});
+
+// ── Init water & particles ────────────────────────
+updateWater();
+
+// ── Window resize ──────────────────────────────────
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ═══════════════════════════════════════════════════
+// ── ANIMATION ─────────────────────────────────────
+// ═══════════════════════════════════════════════════
+const clock = new THREE.Clock();
+
+function animateParticles(pts, userData, speedNorm, dt) {
+  if (!pts || speedNorm <= 0.001) return;
+
+  const omega = speedToRad(speedNorm);
+  if (omega <= 0.001) return;
+
+  const pos = pts.geometry.attributes.position;
+  const arr = pos.array;
+  const sx = userData.stirrerX;
+  const sz = userData.stirrerZ;
+  const stirrerR = Math.sqrt(sx * sx + sz * sz);
+  const rMin = userData.rMin;
+  const rMax = userData.rMax;
+  const yMin = userData.yMin;
+  const yMax = userData.yMax;
+
+  for (let i = 0; i < arr.length; i += 3) {
+    let px = arr[i];
+    let py = arr[i + 1];
+    let pz = arr[i + 2];
+
+    // Polar coords relative to world center
+    const r = Math.sqrt(px * px + pz * pz);
+    const theta = Math.atan2(pz, px);
+
+    // Azimuthal flow profile: peak at stirrer radius, taper to walls
+    const distFromStirrerR = Math.abs(r - stirrerR);
+    const span = (rMax - rMin);
+    const halfSpan = span / 2;
+    // Gaussian-ish profile centered on stirrer radius
+    const flowFactor = Math.exp(-distFromStirrerR * distFromStirrerR / (halfSpan * halfSpan * 0.8));
+
+    const angularVel = omega * flowFactor * 0.55;
+    const newTheta = theta - angularVel * dt;  // counter-clockwise, matches stirrer
+
+    // Clamp r to beaker bounds
+    let newR = r;
+    if (newR < rMin) newR = rMin + 0.01;
+    if (newR > rMax) newR = rMax - 0.01;
+
+    arr[i] = newR * Math.cos(newTheta);
+    arr[i + 2] = newR * Math.sin(newTheta);
+
+    // Vertical oscillation proportional to speed
+    py += (Math.random() - 0.5) * 0.06 * speedNorm;
+    if (py < yMin) py = yMin + 0.01;
+    if (py > yMax) py = yMax - 0.01;
+    arr[i + 1] = py;
+  }
+
+  pos.needsUpdate = true;
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const dt = Math.min(clock.getDelta(), 0.1);
+
+  controls.update();
+
+  // Rotate stirrer 1
+  const speed1 = motor1On ? motor1SpeedNorm : 0;
+  if (speed1 > 0) {
+    stirrer1.rotation.y += speedToRad(speed1) * dt;
+  }
+
+  // Rotate stirrer 2
+  const speed2 = motor2On ? motor2SpeedNorm : 0;
+  if (speed2 > 0) {
+    stirrer2.rotation.y += speedToRad(speed2) * dt;
+  }
+
+  // Animate particles (pass same dt, not re-reading clock)
+  if (gapParticles && currentWaterLevel > 0.05) {
+    animateParticles(gapParticles, gapParticles.userData, speed1, dt);
+  }
+  if (innerParticles && currentWaterLevel > INNER_BEAKER_BASE_Y) {
+    animateParticles(innerParticles, innerParticles.userData, speed2, dt);
+  }
+
+  // Subtle light shimmer
+  const t = performance.now() * 0.0003;
+  keyLight.intensity = 3.5 + Math.sin(t * 1.3) * 0.25;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ── Keyboard shortcuts ─────────────────────────────
+window.addEventListener('keydown', (e) => {
+  switch (e.key.toLowerCase()) {
+    case 'r':
+      camera.position.set(10, 6.0, 13);
+      controls.target.set(0, 3.5, 0);
+      controls.update();
+      break;
+    case 't':
+      camera.position.set(0, 15, 0.1);
+      controls.target.set(0, 3.5, 0);
+      controls.update();
+      break;
+    case 'f':
+      camera.position.set(0, 4.0, 14);
+      controls.target.set(0, 4.0, 0);
+      controls.update();
+      break;
+    case 's':
+      camera.position.set(14, 4.0, 0);
+      controls.target.set(0, 4.0, 0);
+      controls.update();
+      break;
+    case '1':
+      m1Speed.value = 0; motor1SpeedNorm = 0; m1Val.textContent = '0';
+      break;
+    case '2':
+      m1Speed.value = 25; motor1SpeedNorm = 0.25; m1Val.textContent = '25';
+      break;
+    case '3':
+      m1Speed.value = 50; motor1SpeedNorm = 0.5; m1Val.textContent = '50';
+      break;
+    case '4':
+      m1Speed.value = 75; motor1SpeedNorm = 0.75; m1Val.textContent = '75';
+      break;
+    case '5':
+      m1Speed.value = 100; motor1SpeedNorm = 1; m1Val.textContent = '100';
+      break;
+  }
+});
+
+console.log('✅ 嵌套烧杯搅拌装置 3D 模型已就绪');
+console.log('  右侧面板: 独立控制两台电机 (5档转速 + 开关) + 水位');
+console.log('  键盘 1-5: 快速切换电机1转速');
+console.log('  键盘 R/T/F/S: 视角切换');
+</script>
+</body>
+</html>

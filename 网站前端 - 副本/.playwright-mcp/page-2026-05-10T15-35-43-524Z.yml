@@ -1,0 +1,79 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]: R
+    - generic [ref=e7]:
+      - button "实验" [ref=e8] [cursor=pointer]:
+        - img [ref=e9]
+        - generic [ref=e11]: 实验
+      - button "历史" [ref=e12] [cursor=pointer]:
+        - img [ref=e13]
+        - generic [ref=e17]: 历史
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - generic [ref=e22]: 模式
+          - generic [ref=e23]: 快速稳定
+        - generic [ref=e25]:
+          - generic [ref=e26]: 抗干扰
+          - generic [ref=e27]: 关
+        - generic [ref=e29]:
+          - generic [ref=e30]: 目标温度
+          - generic [ref=e31]: 50.0℃
+        - generic [ref=e33]:
+          - generic [ref=e34]: 水位下限
+          - generic [ref=e35]: 30%
+        - generic [ref=e37]:
+          - generic [ref=e38]: 气体浓度
+          - generic [ref=e39]: "27.02"
+        - generic [ref=e41]:
+          - generic [ref=e42]: 运行
+          - generic [ref=e43]: 00:00:00
+        - generic [ref=e47]: 已连接
+      - tablist "图表视图切换" [ref=e48]:
+        - tab "30s+模型" [selected] [ref=e49] [cursor=pointer]:
+          - img [ref=e51]
+          - generic [ref=e54]: 30s+模型
+        - tab "全实验曲线" [ref=e55] [cursor=pointer]:
+          - img [ref=e57]
+          - generic [ref=e59]: 全实验曲线
+      - generic [ref=e61]:
+        - generic [ref=e65]: 24.7 ℃
+        - generic [ref=e70]:
+          - heading "实验参数配置" [level=3] [ref=e71]
+          - generic [ref=e72]:
+            - generic [ref=e73]: 目标温度
+            - generic [ref=e74]:
+              - spinbutton [ref=e75]: "85"
+              - generic: ℃
+          - generic [ref=e76]:
+            - generic [ref=e77]: 加热模式
+            - generic [ref=e78]:
+              - button "快速稳定" [ref=e79] [cursor=pointer]
+              - button "快速升温" [ref=e80] [cursor=pointer]
+          - generic [ref=e81]:
+            - generic [ref=e82]: 抗干扰
+            - generic [ref=e85] [cursor=pointer]: 开启抗干扰（RL扰动抑制）
+          - generic [ref=e86]:
+            - generic [ref=e87]: 电机A档位
+            - generic [ref=e88]:
+              - button "0%" [ref=e89] [cursor=pointer]
+              - button "25%" [ref=e90] [cursor=pointer]
+              - button "50%" [ref=e91] [cursor=pointer]
+              - button "75%" [ref=e92] [cursor=pointer]
+              - button "100%" [ref=e93] [cursor=pointer]
+          - generic [ref=e94]:
+            - generic [ref=e95]: 电机B档位
+            - generic [ref=e96]:
+              - button "0%" [ref=e97] [cursor=pointer]
+              - button "25%" [ref=e98] [cursor=pointer]
+              - button "50%" [ref=e99] [cursor=pointer]
+              - button "75%" [ref=e100] [cursor=pointer]
+              - button "100%" [ref=e101] [cursor=pointer]
+          - generic [ref=e102]:
+            - generic [ref=e103]: 水位报警下限
+            - generic [ref=e104]:
+              - spinbutton [ref=e105]: "30"
+              - generic: "%"
+          - button "启动中..." [disabled] [ref=e109]:
+            - generic [ref=e108]: 启动中...

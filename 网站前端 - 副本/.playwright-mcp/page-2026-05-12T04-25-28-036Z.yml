@@ -1,0 +1,97 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]: R
+    - generic [ref=e7]:
+      - button "实验" [ref=e8] [cursor=pointer]:
+        - img [ref=e9]
+        - generic [ref=e11]: 实验
+      - button "历史" [ref=e12] [cursor=pointer]:
+        - img [ref=e13]
+        - generic [ref=e17]: 历史
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - generic [ref=e22]: 模式
+          - generic [ref=e23]: 快速稳定
+        - generic [ref=e25]:
+          - generic [ref=e26]: 抗干扰
+          - generic [ref=e27]: 关
+        - generic [ref=e29]:
+          - generic [ref=e30]: 目标温度
+          - generic [ref=e31]: 50.0℃
+        - generic [ref=e33]:
+          - generic [ref=e34]: 水位下限
+          - generic [ref=e35]: 30%
+        - generic [ref=e37]:
+          - generic [ref=e38]: 气体浓度
+          - generic [ref=e39]: "27.03"
+        - generic [ref=e41]:
+          - generic [ref=e42]: 能耗
+          - generic [ref=e43]: 0.0 Wh
+        - generic [ref=e45]:
+          - generic [ref=e46]: 运行
+          - generic [ref=e47]: 00:00:00
+        - generic [ref=e51]: 已连接
+      - tablist "图表视图切换" [ref=e52]:
+        - tab "10s+模型" [selected] [ref=e53] [cursor=pointer]:
+          - img [ref=e55]
+          - generic [ref=e58]: 10s+模型
+        - tab "全实验曲线" [ref=e59] [cursor=pointer]:
+          - img [ref=e61]
+          - generic [ref=e63]: 全实验曲线
+      - generic [ref=e65]:
+        - generic [ref=e69]: 24.9 ℃
+        - generic [ref=e74]:
+          - heading "实验参数配置" [level=3] [ref=e75]
+          - generic [ref=e76]:
+            - generic [ref=e77]:
+              - img [ref=e78]
+              - generic [ref=e80]: 参数设定
+            - generic [ref=e82]:
+              - generic [ref=e83]:
+                - generic [ref=e84]: 目标温度
+                - generic [ref=e85]:
+                  - spinbutton [ref=e86]: "85"
+                  - generic: °C
+              - generic [ref=e87]:
+                - generic [ref=e88]: 水位报警下限
+                - generic [ref=e89]:
+                  - spinbutton [ref=e90]: "30"
+                  - generic: "%"
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - img [ref=e93]
+              - generic [ref=e97]: 控制模式
+            - generic [ref=e98]:
+              - generic [ref=e99]:
+                - generic [ref=e100]: 加热模式
+                - generic [ref=e101]:
+                  - button "快速稳定" [ref=e102] [cursor=pointer]
+                  - button "快速升温" [ref=e103] [cursor=pointer]
+              - generic [ref=e104]:
+                - generic [ref=e105]: 抗干扰
+                - generic [ref=e108]: RL 扰动抑制
+          - generic [ref=e109]:
+            - generic [ref=e110]:
+              - img [ref=e111]
+              - generic [ref=e114]: 电机控制
+            - generic [ref=e116]:
+              - generic [ref=e117]:
+                - generic [ref=e118]: 电机 A
+                - generic [ref=e119]:
+                  - slider [ref=e120] [cursor=pointer]: "0"
+                  - generic [ref=e121]: 0%
+              - generic [ref=e122]:
+                - generic [ref=e123]: 电机 B
+                - generic [ref=e124]:
+                  - slider [ref=e125] [cursor=pointer]: "0"
+                  - generic [ref=e126]: 0%
+          - generic [ref=e127]:
+            - button "执行加料" [ref=e128] [cursor=pointer]:
+              - img [ref=e129]
+              - text: 执行加料
+            - button "开始实验" [ref=e131] [cursor=pointer]:
+              - img [ref=e135]
+              - generic [ref=e134]: 开始实验
+          - paragraph [ref=e137]: Request failed with status code 409

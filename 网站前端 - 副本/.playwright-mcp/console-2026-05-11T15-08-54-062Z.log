@@ -1,0 +1,11 @@
+[    1423ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[    1900ms] [WARNING] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://localhost:5181/@vite/client:509
+[    2273ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[    4751ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[    9591ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[   16652ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[   27115ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[   42624ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[   49478ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/api/experiment/start:0
+[   65738ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18
+[   96057ms] [ERROR] WebSocket connection to 'ws://localhost:8080/ws' failed: Error during WebSocket handshake: Unexpected response code: 404 @ http://localhost:5181/src/stores/ws.js:18

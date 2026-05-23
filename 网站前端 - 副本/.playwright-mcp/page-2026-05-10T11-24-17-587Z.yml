@@ -1,0 +1,9 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]: R
+    - generic [ref=e7]:
+      - button "实验" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: 实验
+      - button "历史" [ref=e10] [cursor=pointer]:
+        - generic [ref=e11]: 历史
+  - main [ref=e12]

@@ -1,0 +1,9 @@
+embedded\c_stm32_data.o: ..\fuzzy\C_STM32_data.c
+embedded\c_stm32_data.o: ..\fuzzy\C_STM32.h
+embedded\c_stm32_data.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+embedded\c_stm32_data.o: ..\fuzzy\rtwtypes.h
+embedded\c_stm32_data.o: ..\fuzzy\C_STM32_types.h
+embedded\c_stm32_data.o: ..\fuzzy\rt_nonfinite.h
+embedded\c_stm32_data.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+embedded\c_stm32_data.o: ..\fuzzy\rtGetInf.h
+embedded\c_stm32_data.o: ..\fuzzy\C_STM32_private.h

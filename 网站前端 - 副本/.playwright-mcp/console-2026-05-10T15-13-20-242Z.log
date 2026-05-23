@@ -1,0 +1,27 @@
+[    1516ms] [WARNING] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://8.130.74.129:3000/assets/api-CijX7cHX.js:2
+[   10254ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://8.130.74.129:3000/api/experiment/start:0
+[   11568ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://8.130.74.129:3000/api/experiment/start:0
+[   12526ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://8.130.74.129:3000/api/experiment/start:0
+[   13170ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://8.130.74.129:3000/api/experiment/start:0
+[   16610ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://8.130.74.129:3000/api/experiment/start:0
+[   18507ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://8.130.74.129:3000/api/experiment/start:0
+[   19968ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://8.130.74.129:3000/api/experiment/start:0
+[   21648ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://8.130.74.129:3000/api/history/batches?limit=20&offset=0:0
+[   21658ms] AxiosError: Request failed with status code 500
+    at OS (http://8.130.74.129:3000/assets/api-CijX7cHX.js:4108:9810)
+    at XMLHttpRequest.g (http://8.130.74.129:3000/assets/api-CijX7cHX.js:4108:15007)
+[   21706ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://8.130.74.129:3000/api/history/batches?limit=20&offset=0:0
+[   21708ms] AxiosError: Request failed with status code 500
+    at OS (http://8.130.74.129:3000/assets/api-CijX7cHX.js:4108:9810)
+    at XMLHttpRequest.g (http://8.130.74.129:3000/assets/api-CijX7cHX.js:4108:15007)
+[   21978ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[   34400ms] [WARNING] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://8.130.74.129:3000/assets/api-CijX7cHX.js:2
+[   46030ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[   71601ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[   99405ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[  130586ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[  166810ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[  210650ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[  261745ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[  312812ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
+[  363914ms] [ERROR] WebSocket connection to 'ws://8.130.74.129:8080/ws' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT @ http://8.130.74.129:3000/assets/index-D7RoSHj-.js:50
